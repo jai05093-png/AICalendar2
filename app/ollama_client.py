@@ -7,20 +7,36 @@ from urllib.request import Request, urlopen
 
 
 def choose_reply_style(average_minutes: int, recorded_days: int) -> str | None:
+    return _choose_style(
+        "수면 기록 요약을 보여줄 말투를 골라라. "
+        "기록이 3일 미만이면 explain을 선택해 기록 일수 안내를 덧붙인다. "
+        "그 외에는 brief를 선택한다. JSON으로 style만 반환한다.",
+        f"최근 7일 평균: {average_minutes}분, 기록 일수: {recorded_days}일",
+    )
+
+
+def choose_week_comparison_style(
+    current_minutes: int, current_days: int, previous_minutes: int, previous_days: int, difference: int
+) -> str | None:
+    return _choose_style(
+        "두 주의 수면 평균을 비교하는 안내 방식을 골라라. "
+        "두 주의 기록 일수가 다르거나 어느 한 주가 3일 미만이면 explain을 선택해 "
+        "기록이 있는 날만 비교했다는 안내를 덧붙인다. "
+        "그 외에는 brief를 선택한다. JSON으로 style만 반환한다.",
+        f"이번 주: {current_minutes}분, {current_days}일. "
+        f"지난주: {previous_minutes}분, {previous_days}일. 이번 주에서 지난주를 뺀 차이: {difference}분.",
+    )
+
+
+def _choose_style(instructions: str, facts: str) -> str | None:
     model = os.environ.get("OLLAMA_MODEL", "gemma3:4b")
     base_url = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
     payload = {
         "model": model,
         "stream": False,
         "messages": [
-            {"role": "system", "content": (
-                "수면 기록 요약을 보여줄 말투를 골라라. "
-                "기록이 3일 미만이면 explain을 선택해 기록 일수 안내를 덧붙인다. "
-                "그 외에는 brief를 선택한다. JSON으로 style만 반환한다."
-            )},
-            {"role": "user", "content": (
-                f"최근 7일 평균: {average_minutes}분, 기록 일수: {recorded_days}일"
-            )},
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": facts},
         ],
         "format": {
             "type": "object",
