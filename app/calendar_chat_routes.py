@@ -1,3 +1,4 @@
+# 파일 역할 — Spring Boot가 보낸 일정을 챗봇에서 읽기 좋은 날짜와 시간 표현으로 정리한다.
 from datetime import date, datetime
 from typing import Literal
 
@@ -65,6 +66,7 @@ def schedule_datetime(value: datetime) -> str:
     return f"{start.year}년 {start.month}월 {start.day}일 {korean_time(start)}"
 
 
+# Spring Boot가 조회한 일정과 요청 개수를 받아 가까운 일정의 답변을 만든다.
 @router.post("/internal/upcoming-schedule", include_in_schema=False)
 def answer_upcoming_schedule(schedule: UpcomingSchedule, response: Response):
     response.headers["Cache-Control"] = "no-store"
@@ -130,6 +132,7 @@ def answer_date_range_schedule(schedule: ScheduleRange, response: Response):
     return answer_schedule_range(schedule, "지정 기간")
 
 
+# 여러 날을 답할 때는 날짜별로 묶어 각 날짜에 해당하는 일정을 표시한다.
 def answer_schedule_range(schedule: ScheduleRange, label: str):
     if not schedule.events:
         answer = (

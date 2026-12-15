@@ -1,3 +1,4 @@
+# 파일 역할 — FastAPI 앱의 시작점이다. 요청을 받을 라우터와 서버가 켜져 있는 동안 실행할 알림 작업을 연결한다.
 import asyncio
 import logging
 import os
@@ -10,6 +11,7 @@ from app.reminder_service import stop_reminder_task, watch_reminders
 from app.sleep_routes import router as sleep_router
 
 
+# FastAPI의 시작과 종료에 맞춰 알림 확인 작업의 수명도 함께 관리한다.
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 기존 실행 구성에 Oracle 환경 변수를 넣으면 같은 서버에서 알림도 확인한다.

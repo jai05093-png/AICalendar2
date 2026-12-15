@@ -1,3 +1,4 @@
+# 파일 역할 — 개발 중 Oracle에 저장된 수면 기록을 직접 점검하기 위한 실행 파일이다.
 from app.database import connect
 
 TEST_EMAIL = "planner-demo01@example.invalid"

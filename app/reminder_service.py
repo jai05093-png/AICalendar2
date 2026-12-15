@@ -1,3 +1,4 @@
+# 파일 역할 — 예약 시간이 지난 알림이 화면에 나타날 수 있도록 Oracle의 상태를 갱신한다.
 import asyncio
 import logging
 from contextlib import suppress
@@ -20,6 +21,7 @@ def advance_reminders() -> tuple[int, int]:
         return result
 
 
+# 예약 시각이 지난 알림의 상태를 바꾼다. 실제 알림 목록은 웹에서 조회한다.
 def update_due_reminders(cursor: oracledb.Cursor) -> tuple[int, int]:
     """현재 Oracle 트랜잭션 안에서 알림 상태를 전환한다."""
     cursor.execute("""

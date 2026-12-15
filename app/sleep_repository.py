@@ -1,3 +1,4 @@
+# 파일 역할 — Oracle에서 회원의 수면 기록을 읽는다. SQL의 기간 조건과 회원 조건을 확인할 때 읽는 파일이다.
 from datetime import datetime
 
 from app.database import connect

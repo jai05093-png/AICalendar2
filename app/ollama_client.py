@@ -1,3 +1,4 @@
+# 파일 역할 — 로컬 Ollama에 안내 문구 선택을 요청하고 결과를 읽는다. 연결이 실패하면 호출한 코드가 기본 문구를 쓸 수 있다.
 """로컬 Ollama의 답변 표현 선택을 호출한다."""
 
 import json
@@ -6,6 +7,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
+# 수면 평균과 기록 일수는 이미 계산된 값이다. Ollama에는 안내 문구의 유형 선택을 맡긴다.
 def choose_reply_style(average_minutes: int, recorded_days: int) -> str | None:
     return _choose_style(
         "수면 기록 요약을 보여줄 말투를 골라라. "

@@ -1,3 +1,4 @@
+# 파일 역할 — 취침·기상 시각을 수면 분으로 바꾸고 기상일별 통계를 낸다. 집계 규칙을 확인하려면 summarize_sleep_records부터 보면 된다.
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta, timezone
 
@@ -28,6 +29,7 @@ class SleepSummary:
     average_minutes: float | None
 
 
+# 기상일이 같은 기록은 먼저 합산하고, 기록이 있는 날짜 수로 나눠 하루 평균을 구한다.
 def summarize_sleep_records(records: list[tuple[datetime, datetime]]) -> SleepSummary:
     daily_minutes: dict[date, int] = {}
     for slept_at, woke_at in records:

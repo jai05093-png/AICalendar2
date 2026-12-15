@@ -1,3 +1,4 @@
+# 파일 역할 — Python이 Oracle 연결을 열 때 공통으로 쓰는 부분이다. 알림 작업이나 직접 확인 코드에서 재사용한다.
 import os
 
 import oracledb

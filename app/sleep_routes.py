@@ -1,3 +1,4 @@
+# 파일 역할 — Spring Boot에 수면 요약과 주간 비교 응답을 돌려주는 API다. 수면 계산은 sleep_service.py를 호출한다.
 from datetime import date, timedelta
 import math
 import re
@@ -30,6 +31,7 @@ def summarize(periods: list[SleepPeriod]):
         raise HTTPException(status_code=400, detail=str(error)) from error
 
 
+# Spring Boot가 골라 보낸 기록을 받아 계산한다. 여기서 회원의 기록을 다시 조회하지 않는다.
 @router.post("/internal/sleep-summary", include_in_schema=False)
 def calculate_sleep_summary(periods: list[SleepPeriod], response: Response):
     """요청으로 받은 시각만 계산한다."""
@@ -88,6 +90,7 @@ def average_line(label: str, summary: SleepSummary, minutes: int | None) -> str:
     return f"{label} 평균 {duration_text(minutes)} · {summary.recorded_days}일 기록"
 
 
+# 한국 시간의 기상일로 이번 주와 지난주 기록을 나누고 두 주의 평균을 비교한다.
 @router.post("/internal/sleep-week-comparison", include_in_schema=False)
 def compare_sleep_weeks(request: WeeklySleepRequest, response: Response):
     response.headers["Cache-Control"] = "no-store"
