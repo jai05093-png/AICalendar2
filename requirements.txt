@@ -1,3 +1,4 @@
+# 파일 역할 — Python 환경에 설치할 외부 라이브러리를 적는다. FastAPI는 API, Uvicorn은 실행, oracledb는 Oracle 연결에 쓰인다.
 fastapi
 uvicorn
 oracledb
